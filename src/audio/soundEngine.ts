@@ -1,6 +1,6 @@
 /**
  * Web Audio Procedural Sound & BGM Synthesizer
- * Inspired by Joe Hisaishi's gentle orchestral and pentatonic fantasy compositions
+ * Gentle original orchestral-style and pentatonic fantasy loops
  */
 
 class SoundEngine {
@@ -84,8 +84,8 @@ class SoundEngine {
     }, 40);
   }
 
-  // Higgledy special swirl
-  public playHiggledySkill() {
+  // Sprig special swirl
+  public playSprigSkill() {
     const freqs = [523.25, 659.25, 783.99, 1046.5, 1318.5];
     freqs.forEach((f, idx) => {
       setTimeout(() => {
@@ -147,7 +147,7 @@ class SoundEngine {
     if (this.isMuted) return;
 
     // Melody sequences in Hz
-    // Ghibli style pentatonic and lyrical progressions
+    // hand-painted style pentatonic and lyrical progressions
     let melody: number[] = [];
     let bassLine: number[] = [];
     let tempoMs = 500;
@@ -155,7 +155,7 @@ class SoundEngine {
 
     switch (track) {
       case 'prologue':
-        // Nostalgic, gentle waltz in C/Am (like Ni no Kuni / Castle in the Sky attic theme)
+        // Nostalgic, gentle original waltz in C/Am
         melody = [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33, 523.25, 440.00, 523.25, 587.33];
         bassLine = [261.63, 261.63, 220.00, 220.00, 349.23, 349.23, 392.00, 392.00];
         tempoMs = 550;

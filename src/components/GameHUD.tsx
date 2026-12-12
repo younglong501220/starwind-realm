@@ -21,7 +21,7 @@ interface GameHUDProps {
   onOpenCodex: () => void;
   onRestart: () => void;
   onOpenResonancePuzzle?: () => void;
-  onTriggerHiggledySkill: () => void;
+  onTriggerSprigSkill: () => void;
   onDash: () => void;
   onToggleFullscreen: () => void;
 }
@@ -35,13 +35,13 @@ export const GameHUD: React.FC<GameHUDProps> = ({
   onOpenCodex,
   onRestart,
   onOpenResonancePuzzle,
-  onTriggerHiggledySkill,
+  onTriggerSprigSkill,
   onDash,
   onToggleFullscreen,
 }) => {
   const hpPercent = Math.max(0, Math.min(100, (player.hp / player.maxHp) * 100));
   const bossHpPercent = boss ? Math.max(0, Math.min(100, (boss.hp / boss.maxHp) * 100)) : 0;
-  const isHiggledyReady = player.higgledySkillCooldown <= 0;
+  const isSprigReady = player.sprigSkillCooldown <= 0;
   const isDashReady = player.dashCooldown <= 0;
 
   return (
@@ -85,7 +85,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
           )}
         </div>
 
-        {/* Center: Heart Shards & Higgledies */}
+        {/* Center: Heart Shards & Sprigs */}
         <div className="flex items-center gap-2 bg-slate-950/80 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-white/10 shadow-lg">
           <div className="flex items-center gap-1.5 text-xs text-amber-300 font-semibold">
             <Sparkles className="w-4 h-4 text-amber-400" />
@@ -97,8 +97,8 @@ export const GameHUD: React.FC<GameHUDProps> = ({
 
           <div className="flex items-center gap-1.5 text-xs text-emerald-300 font-semibold">
             <span className="text-base leading-none">🍃</span>
-            <span className="hidden sm:inline">呼喵:</span>
-            <span className="font-mono text-emerald-200 text-sm font-bold">{player.higgledies}</span>
+            <span className="hidden sm:inline">葉芽精靈:</span>
+            <span className="font-mono text-emerald-200 text-sm font-bold">{player.sprigs}</span>
           </div>
         </div>
 
@@ -107,7 +107,7 @@ export const GameHUD: React.FC<GameHUDProps> = ({
           <button
             onClick={onToggleMute}
             className="p-2 rounded-xl text-slate-300 hover:text-amber-300 hover:bg-white/10 transition-colors"
-            title={isMuted ? '開啟久石讓風格音效' : '靜音'}
+            title={isMuted ? '開啟原創音效' : '靜音'}
           >
             {isMuted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
           </button>
@@ -195,19 +195,19 @@ export const GameHUD: React.FC<GameHUDProps> = ({
       {/* Floating Action Skill Badges on Desktop */}
       <div className="hidden md:flex items-center gap-2 absolute top-20 right-4 pointer-events-auto">
         <button
-          onClick={onTriggerHiggledySkill}
-          disabled={!isHiggledyReady}
+          onClick={onTriggerSprigSkill}
+          disabled={!isSprigReady}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all ${
-            isHiggledyReady
+            isSprigReady
               ? 'bg-emerald-950/80 border-emerald-400/60 text-emerald-200 hover:bg-emerald-900/90 hover:scale-105 shadow-lg shadow-emerald-900/40 cursor-pointer'
               : 'bg-slate-900/60 border-slate-700/50 text-slate-500 cursor-not-allowed'
           }`}
-          title="召喚呼喵群發動自然淨化旋風並治療自身"
+          title="召喚葉芽精靈群發動自然淨化旋風並治療自身"
         >
-          <span>🍃 呼喵旋風 [E]</span>
-          {!isHiggledyReady && (
+          <span>🍃 葉芽精靈旋風 [E]</span>
+          {!isSprigReady && (
             <span className="font-mono text-[10px] text-slate-400">
-              {Math.ceil(player.higgledySkillCooldown / 60)}s
+              {Math.ceil(player.sprigSkillCooldown / 60)}s
             </span>
           )}
         </button>

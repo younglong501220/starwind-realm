@@ -55,7 +55,7 @@ export const ResonancePuzzle: React.FC<ResonancePuzzleProps> = ({ onSuccess, onC
 
         {/* Story Clue */}
         <p className="mt-3 text-xs leading-relaxed text-amber-200/80 bg-amber-950/40 p-3 rounded-xl border border-amber-500/20">
-          ✦ 露露提示：「齒輪魔像的黑發條吸收了二之國的時間回音！轉動三個齒輪，使指針全部歸正（向上朝北 0°），讓現實的八音盒旋律與異界的心靈同頻！」
+          ✦ 露露提示：「齒輪魔像的黑發條吸收了星風國的時間回音！轉動三個齒輪，使指針全部歸正（向上朝北 0°），讓現實的八音盒旋律與異界的心靈同頻！」
         </p>
 
         {/* Puzzle Gears Interactive */}

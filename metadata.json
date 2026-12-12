@@ -1,6 +1,6 @@
 {
-  "name": "二之國：風與淚之彼方",
-  "description": "吉卜力奇幻冒險章節遊戲：穿梭微雨閣樓、風之谷、蒸氣鐘樓、納烏西之森與黃金天宮，率領呼喵精靈修復心靈與拯救白星女王。",
+  "name": "星風國：風與淚之彼方",
+  "description": "原創手繪風奇幻冒險章節遊戲：穿梭微雨閣樓、風車谷、蒸氣鐘樓、霧鈴之森與黃金天宮，率領葉芽精靈修復心靈與拯救白星女王。",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

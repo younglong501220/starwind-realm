@@ -4,22 +4,22 @@ import { Wind, Zap } from 'lucide-react';
 interface TouchControlsProps {
   onMoveDir: (dx: number, dy: number) => void;
   onShoot: () => void;
-  onHiggledySkill: () => void;
+  onSprigSkill: () => void;
   onDash: () => void;
   onResonance?: () => void;
   showResonanceButton?: boolean;
-  higgledyReady: boolean;
+  sprigReady: boolean;
   dashReady: boolean;
 }
 
 export const TouchControls: React.FC<TouchControlsProps> = ({
   onMoveDir,
   onShoot,
-  onHiggledySkill,
+  onSprigSkill,
   onDash,
   onResonance,
   showResonanceButton = false,
-  higgledyReady,
+  sprigReady,
   dashReady,
 }) => {
   return (
@@ -93,16 +93,16 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
           </button>
 
           <button
-            onClick={onHiggledySkill}
-            disabled={!higgledyReady}
+            onClick={onSprigSkill}
+            disabled={!sprigReady}
             className={`w-12 h-12 rounded-full flex flex-col items-center justify-center text-[10px] shadow-lg border active:scale-95 ${
-              higgledyReady
+              sprigReady
                 ? 'bg-emerald-600/90 text-white border-emerald-300'
                 : 'bg-slate-800/70 text-slate-500 border-slate-700'
             }`}
           >
             <span className="text-sm">🍃</span>
-            <span>呼喵</span>
+            <span>葉芽精靈</span>
           </button>
         </div>
 

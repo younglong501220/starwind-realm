@@ -19,7 +19,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({ currentPerk, onClose }) 
           <div className="flex items-center gap-2.5">
             <BookOpen className="w-5 h-5 text-amber-400" />
             <h2 className="font-serif text-lg font-bold text-amber-200 tracking-wider">
-              二之國心之紀事錄 (Codex of Heart)
+              星風國冒險紀事錄 (Starwind Codex)
             </h2>
           </div>
           <button
@@ -163,7 +163,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({ currentPerk, onClose }) 
                 <ul className="list-disc list-inside space-y-1 text-slate-300">
                   <li><strong className="text-white">移動：</strong> WASD 或 方向鍵 (↑ ↓ ← →)</li>
                   <li><strong className="text-white">星芒魔法射擊：</strong> 空白鍵 (Space) 或 滑鼠左鍵點擊 (可長按連射)</li>
-                  <li><strong className="text-white">呼喵特技【自然淨化旋風】：</strong> E 鍵 (造成大範圍高傷並治療艾略特)</li>
+                  <li><strong className="text-white">葉芽精靈特技【自然淨化旋風】：</strong> E 鍵 (造成大範圍高傷並治療艾略特)</li>
                   <li><strong className="text-white">疾風滑翔翻滾：</strong> Shift 鍵 (快速突進避開密集彈幕)</li>
                   <li><strong className="text-white">雙界調頻共鳴：</strong> R 鍵 (第二章鐘樓魔像無敵時啟用)</li>
                 </ul>
@@ -172,14 +172,14 @@ export const CodexModal: React.FC<CodexModalProps> = ({ currentPerk, onClose }) 
               <div className="p-3.5 rounded-xl bg-slate-900/60 border border-white/10 space-y-2">
                 <h4 className="font-semibold text-emerald-300">📱 手機與平板觸控</h4>
                 <p className="text-slate-300">
-                  螢幕左下方提供虛擬方向鍵，右下方提供「✦ 魔法」、「🍃 呼喵」、「💨 滑翔」與「⚙️ 共鳴」專屬按鍵。
+                  螢幕左下方提供虛擬方向鍵，右下方提供「✦ 魔法」、「🍃 葉芽精靈」、「💨 滑翔」與「⚙️ 共鳴」專屬按鍵。
                 </p>
               </div>
 
               <div className="p-3.5 rounded-xl bg-slate-900/60 border border-white/10">
                 <h4 className="font-semibold text-purple-300 mb-1">🎵 音樂與音效</h4>
                 <p className="text-slate-300">
-                  遊戲內建以 Web Audio API 即時合成的久石讓風格吉卜力奇幻管弦配樂，若無聲音可點擊右上角音量圖示開啟。
+                  遊戲內建以 Web Audio API 即時合成的原創奇幻管弦配樂，若無聲音可點擊右上角音量圖示開啟。
                 </p>
               </div>
             </div>

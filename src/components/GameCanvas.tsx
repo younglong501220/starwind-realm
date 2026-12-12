@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useCallback } from 'react';
-import { PlayerState, BossState, Bullet, Particle, HiggledySpirit, ChapterConfig } from '../game/types';
+import { PlayerState, BossState, Bullet, Particle, SprigSpirit, ChapterConfig } from '../game/types';
 import { sound } from '../audio/soundEngine';
 
 interface GameCanvasProps {
@@ -29,7 +29,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   const bulletsRef = useRef<Bullet[]>([]);
   const enemyBulletsRef = useRef<Bullet[]>([]);
   const particlesRef = useRef<Particle[]>([]);
-  const higgledySpiritsRef = useRef<HiggledySpirit[]>([]);
+  const sprigSpiritsRef = useRef<SprigSpirit[]>([]);
   const keysRef = useRef<Record<string, boolean>>({});
   const scarfTrailRef = useRef<{ x: number; y: number }[]>([]);
   const isMouseDownRef = useRef(false);
@@ -38,9 +38,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   const bgTickRef = useRef(0);
   const isInvulnerableRef = useRef(false);
 
-  // Synchronize Higgledy count
+  // Synchronize Sprig count
   useEffect(() => {
-    const list: HiggledySpirit[] = [];
+    const list: SprigSpirit[] = [];
     const colors = [
       { body: '#4ade80', leaf: '#15803d' }, // Leaf Green
       { body: '#38bdf8', leaf: '#0369a1' }, // Sky Blue
@@ -48,10 +48,10 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       { body: '#fb7185', leaf: '#be123c' }, // Rose Coral
       { body: '#a78bfa', leaf: '#6d28d9' }, // Lavender
     ];
-    for (let i = 0; i < player.higgledies; i++) {
+    for (let i = 0; i < player.sprigs; i++) {
       const c = colors[i % colors.length];
       list.push({
-        angle: (i / player.higgledies) * Math.PI * 2,
+        angle: (i / player.sprigs) * Math.PI * 2,
         distance: 36 + (i % 2) * 12,
         color: c.body,
         eyeColor: '#0f172a',
@@ -60,8 +60,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         speed: 0.035 + (i % 3) * 0.005,
       });
     }
-    higgledySpiritsRef.current = list;
-  }, [player.higgledies]);
+    sprigSpiritsRef.current = list;
+  }, [player.sprigs]);
 
   // Shoot magic star
   const shootMagic = useCallback(() => {
@@ -135,13 +135,13 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     }
   }, [isPaused, player.dashCooldown, player.x, player.y, setPlayer]);
 
-  // Higgledy skill
-  const triggerHiggledySkill = useCallback(() => {
-    if (player.higgledySkillCooldown > 0 || isPaused) return;
-    sound.playHiggledySkill();
+  // Sprig skill
+  const triggerSprigSkill = useCallback(() => {
+    if (player.sprigSkillCooldown > 0 || isPaused) return;
+    sound.playSprigSkill();
 
-    // Swarm of Higgledy green leaf projectiles
-    const numProjectiles = 6 + Math.min(6, player.higgledies);
+    // Swarm of Sprig green leaf projectiles
+    const numProjectiles = 6 + Math.min(6, player.sprigs);
     for (let i = 0; i < numProjectiles; i++) {
       const spread = (i - numProjectiles / 2) * 12;
       bulletsRef.current.push({
@@ -153,7 +153,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         size: 9,
         color: '#4ade80',
         damage: player.atk * 1.8,
-        isHiggledy: true,
+        isSprig: true,
         isPlayer: true,
         trailColor: '#86efac',
       });
@@ -166,7 +166,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       return {
         ...prev,
         hp: Math.min(prev.maxHp, prev.hp + healAmount),
-        higgledySkillCooldown: cooldownBase,
+        sprigSkillCooldown: cooldownBase,
       };
     });
 
@@ -186,7 +186,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         shape: 'leaf',
       });
     }
-  }, [isPaused, player.atk, player.higgledies, player.higgledySkillCooldown, player.x, player.y, setPlayer]);
+  }, [isPaused, player.atk, player.sprigs, player.sprigSkillCooldown, player.x, player.y, setPlayer]);
 
   // Keyboard Event Listeners
   useEffect(() => {
@@ -199,7 +199,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         e.preventDefault();
         shootMagic();
       } else if (k === 'e') {
-        triggerHiggledySkill();
+        triggerSprigSkill();
       } else if (k === 'shift' || k === 'q') {
         performDash();
       } else if (k === 'r') {
@@ -219,7 +219,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
     };
-  }, [shootMagic, triggerHiggledySkill, performDash, currentChapter.id, onOpenResonancePuzzle]);
+  }, [shootMagic, triggerSprigSkill, performDash, currentChapter.id, onOpenResonancePuzzle]);
 
   // Main Canvas Render & Game Loop
   useEffect(() => {
@@ -268,7 +268,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         if (trail.length > 12) trail.pop();
 
         // Cooldown ticks
-        const newHiggledyCd = Math.max(0, prev.higgledySkillCooldown - 1);
+        const newSprigCd = Math.max(0, prev.sprigSkillCooldown - 1);
         const newDashCd = Math.max(0, prev.dashCooldown - 1);
 
         // Wind shield regeneration tick for warm scarf perk
@@ -289,7 +289,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           y: ny,
           targetX: nTargetX,
           targetY: nTargetY,
-          higgledySkillCooldown: newHiggledyCd,
+          sprigSkillCooldown: newSprigCd,
           dashCooldown: newDashCd,
           shield: newShield,
           shieldCooldown: newShieldCd,
@@ -307,8 +307,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         localBoss = updateAndDrawBoss(ctx, localBoss, tick);
       }
 
-      // 5. Update & Draw Player & Higgledy Spirits
-      drawPlayerAndHiggledies(ctx, player, tick);
+      // 5. Update & Draw Player & Sprig Spirits
+      drawPlayerAndSprigs(ctx, player, tick);
 
       // 6. Handle Bullets & Collisions
       handleBulletsAndCombat(ctx, localBoss);
@@ -639,17 +639,17 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       return updated;
     };
 
-    // Helper: Draw Player & Higgledies
-    const drawPlayerAndHiggledies = (c: CanvasRenderingContext2D, p: PlayerState, tick: number) => {
-      // 1. Draw Higgledies floating around Elliot
-      higgledySpiritsRef.current.forEach((h, idx) => {
+    // Helper: Draw Player & Sprigs
+    const drawPlayerAndSprigs = (c: CanvasRenderingContext2D, p: PlayerState, tick: number) => {
+      // 1. Draw Sprigs floating around Elliot
+      sprigSpiritsRef.current.forEach((h, idx) => {
         h.angle += h.speed;
         const bob = Math.sin(tick * 0.08 + h.bobOffset) * 6;
         const hx = p.x + Math.cos(h.angle) * h.distance;
         const hy = p.y + Math.sin(h.angle) * (h.distance * 0.6) + bob;
 
         c.save();
-        // Higgledy Body (Cute bean/drop shape)
+        // Sprig Body (Cute bean/drop shape)
         c.fillStyle = h.color;
         c.beginPath();
         c.arc(hx, hy, 7, 0, Math.PI * 2);

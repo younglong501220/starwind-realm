@@ -1,5 +1,5 @@
 /**
- * Types & Interfaces for Ni no Kuni Adventure Game
+ * Types & interfaces for the Starwind adventure game
  */
 
 export type ChapterId = 'prologue' | 'ch1_wind' | 'ch2_clocktower' | 'ch3_forest' | 'ch4_celestial' | 'epilogue';
@@ -10,7 +10,7 @@ export interface RelicPerk {
   shortDesc: string;
   atkMultiplier: number;
   maxHpBonus: number;
-  higgledyBonus: number;
+  sprigBonus: number;
   hasShield: boolean;
   cdReduction: number;
 }
@@ -24,13 +24,13 @@ export interface PlayerState {
   maxHp: number;
   atk: number;
   speed: number;
-  higgledies: number;
+  sprigs: number;
   score: number;
   shield: boolean;
   shieldCooldown: number;
   dashCooldown: number;
   perk: RelicPerk;
-  higgledySkillCooldown: number; // in frames (60fps)
+  sprigSkillCooldown: number; // in frames (60fps)
 }
 
 export interface BossState {
@@ -60,13 +60,13 @@ export interface Bullet {
   size: number;
   color: string;
   damage: number;
-  isHiggledy?: boolean;
+  isSprig?: boolean;
   isPlayer: boolean;
   life?: number;
   trailColor?: string;
 }
 
-export interface HiggledySpirit {
+export interface SprigSpirit {
   angle: number;
   distance: number;
   color: string;

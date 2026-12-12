@@ -35,13 +35,13 @@ export default function App() {
     maxHp: 100,
     atk: 15,
     speed: 0.12,
-    higgledies: 3,
+    sprigs: 3,
     score: 0,
     shield: false,
     shieldCooldown: 0,
     dashCooldown: 0,
     perk: RELIC_OPTIONS.book,
-    higgledySkillCooldown: 0,
+    sprigSkillCooldown: 0,
   });
 
   // Boss State
@@ -53,7 +53,7 @@ export default function App() {
     setCurrentDialogue({
       speaker: '發條小熊精靈・露露',
       avatar: 'lulu',
-      text: '艾略特，別哭了！你看，媽媽留給你的古老指針正在逆時針旋轉！二之國的風車停滯了，白星女王（媽媽的雙生靈魂）正被封印在黃金天宮！出發前，你想帶上什麼記憶之物？',
+      text: '艾略特，別哭了！你看，媽媽留給你的古老指針正在逆時針旋轉！星風國的風車停滯了，白星女王（守護媽媽回憶的星之女王）正被封印在黃金天宮！出發前，你想帶上什麼記憶之物？',
       choices: [
         {
           text: '📖 帶上桌上的母親魔法書（提升魔法威力 +45%）',
@@ -66,7 +66,7 @@ export default function App() {
           action: () => chooseRelicAndStart('scarf'),
         },
         {
-          text: '🔧 用工具修好露露卡住的齒輪（初始呼喵增至 6 隻，特技冷卻減免）',
+          text: '🔧 用工具修好露露卡住的齒輪（初始葉芽精靈增至 6 隻，特技冷卻減免）',
           relicId: 'clockwork',
           action: () => chooseRelicAndStart('clockwork'),
         },
@@ -87,7 +87,7 @@ export default function App() {
       maxHp: 100 + perk.maxHpBonus,
       atk: Math.round(15 * perk.atkMultiplier),
       shield: perk.hasShield,
-      higgledies: 3 + perk.higgledyBonus,
+      sprigs: 3 + perk.sprigBonus,
     }));
 
     startChapter1();
@@ -144,7 +144,7 @@ export default function App() {
     setCurrentDialogue({
       speaker: '發條小熊精靈・露露',
       avatar: 'lulu',
-      text: '魔像身上有厚重的黑發條裝甲！快在現實小鎮與二之國間共鳴，修復老式八音盒解除它的護甲！',
+      text: '魔像身上有厚重的黑發條裝甲！快在現實小鎮與星風國間共鳴，修復老式八音盒解除它的護甲！',
       choices: [
         {
           text: '✦ 開啟雙界共鳴調頻（解開黑發條護盾）',
@@ -183,10 +183,10 @@ export default function App() {
     setCurrentDialogue({
       speaker: '風之遊俠・希爾菲',
       avatar: 'shylph',
-      text: '古樹的真菌根部被深淵侵蝕了！按下【E 鍵】或點擊右側呼喵按鈕，指揮呼喵群發動【自然淨化旋風】！',
+      text: '古樹的真菌根部被深淵侵蝕了！按下【E 鍵】或點擊右側葉芽精靈按鈕，指揮葉芽精靈群發動【自然淨化旋風】！',
       choices: [
         {
-          text: '明白了！全體呼喵，迎風出擊！',
+          text: '明白了！全體葉芽精靈，迎風出擊！',
           action: () => setCurrentDialogue(null),
         },
       ],
@@ -260,7 +260,7 @@ export default function App() {
       setCurrentDialogue({
         speaker: '發條小熊精靈・露露',
         avatar: 'lulu',
-        text: '太棒了！風暴機械鳥被淨化了，風之谷的心之光芒回歸！我們前往下一站：【蒸氣鐘樓都市】！',
+        text: '太棒了！風暴機械鳥被淨化了，風車谷的心之光芒回歸！我們前往下一站：【蒸氣鐘樓都市】！',
         choices: [
           {
             text: '✦ 乘風啟程前往第二章',
@@ -272,7 +272,7 @@ export default function App() {
       setCurrentDialogue({
         speaker: '老工匠大師・巴爾特',
         avatar: 'artisan',
-        text: '我的心……重新感受到了指針跳動的溫度！謝謝你，孩子，快穿過充滿奇妙螢光的【納烏西之森】！',
+        text: '我的心……重新感受到了指針跳動的溫度！謝謝你，孩子，快穿過充滿奇妙螢光的【霧鈴之森】！',
         choices: [
           {
             text: '✦ 進入第三章螢光森林',
@@ -308,13 +308,13 @@ export default function App() {
       maxHp: 100,
       atk: 15,
       speed: 0.12,
-      higgledies: 3,
+      sprigs: 3,
       score: 0,
       shield: false,
       shieldCooldown: 0,
       dashCooldown: 0,
       perk: RELIC_OPTIONS.book,
-      higgledySkillCooldown: 0,
+      sprigSkillCooldown: 0,
     });
     setBoss(null);
     setCurrentChapter(CHAPTERS_DATA.prologue);
@@ -322,7 +322,7 @@ export default function App() {
     setCurrentDialogue({
       speaker: '發條小熊精靈・露露',
       avatar: 'lulu',
-      text: '艾略特，別哭了！你看，媽媽留給你的古老指針正在逆時針旋轉！二之國的風車停滯了，白星女王（媽媽的雙生靈魂）正被封印在黃金天宮！出發前，你想帶上什麼記憶之物？',
+      text: '艾略特，別哭了！你看，媽媽留給你的古老指針正在逆時針旋轉！星風國的風車停滯了，白星女王（守護媽媽回憶的星之女王）正被封印在黃金天宮！出發前，你想帶上什麼記憶之物？',
       choices: [
         {
           text: '📖 帶上桌上的母親魔法書（提升魔法威力 +45%）',
@@ -335,7 +335,7 @@ export default function App() {
           action: () => chooseRelicAndStart('scarf'),
         },
         {
-          text: '🔧 用工具修好露露卡住的齒輪（初始呼喵增至 6 隻，特技冷卻減免）',
+          text: '🔧 用工具修好露露卡住的齒輪（初始葉芽精靈增至 6 隻，特技冷卻減免）',
           relicId: 'clockwork',
           action: () => chooseRelicAndStart('clockwork'),
         },
@@ -410,7 +410,7 @@ export default function App() {
           onOpenCodex={() => setShowCodex(true)}
           onRestart={restartGame}
           onOpenResonancePuzzle={() => setShowResonancePuzzle(true)}
-          onTriggerHiggledySkill={() => {
+          onTriggerSprigSkill={() => {
             // Trigger by simulating event or directly in canvas
             const e = new KeyboardEvent('keydown', { key: 'e' });
             window.dispatchEvent(e);
@@ -444,7 +444,7 @@ export default function App() {
               心靈修復完成・風與淚之彼方
             </h2>
             <p className="text-xs text-slate-300 mb-4">
-              艾略特拯救了二之國與白星女王，心中帶著溫暖與勇氣回到現實。
+              艾略特拯救了星風國與白星女王，心中帶著溫暖與勇氣回到現實。
             </p>
 
             <div className="grid grid-cols-2 gap-3 text-left bg-slate-900/60 p-3 rounded-xl border border-white/5 text-xs mb-4">
@@ -453,8 +453,8 @@ export default function App() {
                 <span className="font-mono text-amber-300 font-bold text-base">{player.score} 點</span>
               </div>
               <div>
-                <span className="text-slate-400 block">攜伴呼喵精靈</span>
-                <span className="font-mono text-emerald-300 font-bold text-base">{player.higgledies} 隻</span>
+                <span className="text-slate-400 block">攜伴葉芽精靈</span>
+                <span className="font-mono text-emerald-300 font-bold text-base">{player.sprigs} 隻</span>
               </div>
               <div className="col-span-2 border-t border-white/5 pt-2">
                 <span className="text-slate-400 block">攜行之物</span>
@@ -503,7 +503,7 @@ export default function App() {
             const e = new KeyboardEvent('keydown', { code: 'Space' });
             window.dispatchEvent(e);
           }}
-          onHiggledySkill={() => {
+          onSprigSkill={() => {
             const e = new KeyboardEvent('keydown', { key: 'e' });
             window.dispatchEvent(e);
           }}
@@ -513,7 +513,7 @@ export default function App() {
           }}
           onResonance={() => setShowResonancePuzzle(true)}
           showResonanceButton={currentChapter.id === 'ch2_clocktower'}
-          higgledyReady={player.higgledySkillCooldown <= 0}
+          sprigReady={player.sprigSkillCooldown <= 0}
           dashReady={player.dashCooldown <= 0}
         />
       </div>
