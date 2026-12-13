@@ -14,6 +14,12 @@ import { sound } from './audio/soundEngine';
 import { CHAPTERS_DATA, RELIC_OPTIONS } from './game/chapters';
 import { PlayerState, BossState, ChapterConfig, Dialogue, DialogueChoice } from './game/types';
 import { Sparkles, Trophy, RotateCcw, Heart, Compass } from 'lucide-react';
+import { readSave, writeSave, clearSave } from './saveGame';
+
+// 章節存檔：每進入新章節就記下章節、選擇的記憶之物與分數，下次可從該章開頭繼續
+const SAVE_KEY = 'starwind-realm-save-v1';
+interface ChapterSave { v: 1; chapter: string; relic: string; score: number }
+const RESUMABLE = ['ch1_wind', 'ch2_clocktower', 'ch3_forest', 'ch4_celestial'];
 
 export default function App() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -50,6 +56,25 @@ export default function App() {
   // Initialize prologue dialogue on mount
   useEffect(() => {
     sound.playBGM('prologue');
+    const saved = readSave<ChapterSave>(SAVE_KEY);
+    if (saved && saved.v === 1 && RESUMABLE.includes(saved.chapter) && CHAPTERS_DATA[saved.chapter]) {
+      setCurrentDialogue({
+        speaker: '發條小熊精靈・露露',
+        avatar: 'lulu',
+        text: `艾略特，歡迎回來！上次的冒險停在【${CHAPTERS_DATA[saved.chapter].title}】，要從這一章的開頭繼續嗎？`,
+        choices: [
+          {
+            text: `✦ 從${CHAPTERS_DATA[saved.chapter].title}繼續`,
+            action: () => continueFromSave(saved),
+          },
+          {
+            text: '🌸 從頭開始新的旅程',
+            action: () => restartGame(),
+          },
+        ],
+      });
+      return;
+    }
     setCurrentDialogue({
       speaker: '發條小熊精靈・露露',
       avatar: 'lulu',
@@ -75,11 +100,8 @@ export default function App() {
   }, []);
 
   // Relic selection in prologue
-  const chooseRelicAndStart = (relicId: string) => {
-    const perk = RELIC_OPTIONS[relicId];
-    sound.init();
-    sound.playMagicShoot();
-
+  const applyRelic = (relicId: string, score = 0) => {
+    const perk = RELIC_OPTIONS[relicId] || RELIC_OPTIONS.book;
     setPlayer((prev) => ({
       ...prev,
       perk: perk,
@@ -88,9 +110,27 @@ export default function App() {
       atk: Math.round(15 * perk.atkMultiplier),
       shield: perk.hasShield,
       sprigs: 3 + perk.sprigBonus,
+      score,
     }));
+  };
 
+  const chooseRelicAndStart = (relicId: string) => {
+    sound.init();
+    sound.playMagicShoot();
+    applyRelic(relicId);
     startChapter1();
+  };
+
+  // 從存檔的章節開頭繼續
+  const continueFromSave = (saved: ChapterSave) => {
+    sound.init();
+    sound.playMagicShoot();
+    applyRelic(saved.relic, saved.score || 0);
+    setCurrentDialogue(null);
+    if (saved.chapter === 'ch2_clocktower') startChapter2();
+    else if (saved.chapter === 'ch3_forest') startChapter3();
+    else if (saved.chapter === 'ch4_celestial') startFinalChapter();
+    else startChapter1();
   };
 
   // Chapter 1: Wind Valley
@@ -297,8 +337,20 @@ export default function App() {
     }
   }, [currentChapter.id, showEnding, startChapter2, startChapter3, startFinalChapter]);
 
+  // 進入新章節時存檔；破關後清除存檔
+  useEffect(() => {
+    if (RESUMABLE.includes(currentChapter.id)) {
+      writeSave(SAVE_KEY, { v: 1, chapter: currentChapter.id, relic: player.perk.id, score: player.score } as ChapterSave);
+    } else if (currentChapter.id === 'epilogue') {
+      clearSave(SAVE_KEY);
+    }
+    // 只在章節切換時存檔（分數以該章開頭為準）
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentChapter.id]);
+
   // Restart game back to prologue
   const restartGame = () => {
+    clearSave(SAVE_KEY);
     setPlayer({
       x: 180,
       y: 320,
